@@ -14,3 +14,9 @@ PK1-B03 started for PK-06. Guide, release materials and rehearsal remain open.
 Quality records drafted. Human assignments, reviews and approvals remain open.
 Guide, contribution files and build settings drafted. No build or host test recorded.
 Static download and withdrawal pages written. Stage only the chosen page in public.
+
+PK1-B03 release note, operator guide and publisher written. Five offline cases
+passed with Python 3.12.16 on simulated targets. No live access. The page
+links passed the parser check. Browser preview blocked by missing Chromium.
+No pinned candidate run, operator drill or newcomer trial yet.
+PK1-B04 awaits independent review. No merge or release authorised.

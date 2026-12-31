@@ -246,6 +246,14 @@
       "owner": "Lead",
       "approver": "Pending: owner, 2026-12-30, document review open",
       "date": "2026-12-30"
+    },
+    {
+      "path": "docs/RELEASE-NOTES.md",
+      "id": "FP-31",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
     }
   ],
   "runbooks": [
