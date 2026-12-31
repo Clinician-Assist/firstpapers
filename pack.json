@@ -1,0 +1,255 @@
+{
+  "version": "1",
+  "profiles": [
+    "core",
+    "open",
+    "release",
+    "iso9001"
+  ],
+  "documents": [
+    {
+      "path": ".github/pull_request_template.md",
+      "id": "FP-01",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": ".goreleaser.yaml",
+      "id": "FP-02",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "id": "FP-03",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "LICENSE",
+      "id": "FP-04",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "README.md",
+      "id": "FP-05",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "SECURITY.md",
+      "id": "FP-06",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "delivery/STATE.md",
+      "id": "FP-07",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/BRIEF.md",
+      "id": "FP-08",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "id": "FP-09",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/ROLES.md",
+      "id": "FP-10",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/SPEC.md",
+      "id": "FP-11",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/TEST-PLAN.md",
+      "id": "FP-12",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/THREATS.md",
+      "id": "FP-13",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/USER-STORIES.md",
+      "id": "FP-14",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/quality/AUDIT.md",
+      "id": "FP-15",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/quality/MANAGEMENT-REVIEW.md",
+      "id": "FP-16",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/quality/NONCONFORMITIES.md",
+      "id": "FP-17",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/quality/PROCEDURES.md",
+      "id": "FP-18",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/quality/QUALITY-PLAN.md",
+      "id": "FP-19",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/quality/RISKS.md",
+      "id": "FP-20",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/quality/SUPPLIERS.md",
+      "id": "FP-21",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "tools.lock",
+      "id": "FP-22",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/RELEASE.md",
+      "id": "FP-23",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "site/index.html",
+      "id": "FP-24",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "wrangler.toml",
+      "id": "FP-25",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "scripts/publish.py",
+      "id": "FP-26",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "site/withdrawn.html",
+      "id": "FP-27",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "pack.json",
+      "id": "FP-28",
+      "version": "1.0",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "delivery/runbooks/RUNBOOK-PK1-FIRST-RELEASE.md",
+      "id": "FP-29",
+      "version": "1.6",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "delivery/runbooks/RUNBOOK-AU1-AUDIT-REVIEW.md",
+      "id": "FP-30",
+      "version": "1.3",
+      "owner": "Lead",
+      "approver": "Pending: owner, 2026-12-30, document review open",
+      "date": "2026-12-30"
+    }
+  ],
+  "runbooks": [
+    "delivery/runbooks/RUNBOOK-PK1-FIRST-RELEASE.md",
+    "delivery/runbooks/RUNBOOK-AU1-AUDIT-REVIEW.md"
+  ]
+}
