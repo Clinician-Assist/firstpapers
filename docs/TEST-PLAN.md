@@ -18,7 +18,7 @@ test blocks release. Use the same good and bad books in both RB readers.
 On each host try a real read-only folder as an ordinary user. Expect 3 with no loss.
 Run without network access. Check a pack with an outside file link and a linked
 destination. Confirm refusal and compare the outside bytes. Check the repository.
-Only the two draft Authority cells should fail before the Lead fills them.
+Expect 0 with both Authority entries filled.
 Check testdata/event. Expect 0 and an open audit. Copy it twice. Delete docs/SPEC.md
 in one copy. Substitute the missing prerequisite sample in the other. Expect 1 each.
 
@@ -30,3 +30,23 @@ with "Event lead" for people, "2026-12-30" for dates and "Door count recorded"
 for other prose. Keep the step labels and Requires. Expect check to return 0.
 Repeat from both public sources on independent hosts after approval.
 Have a newcomer try the README unaided. Record any point of confusion.
+
+## Host results reported for 9c6e640
+
+All Go tests passed on Linux and directly on Windows with Go 1.27.5.
+GoReleaser 2.20.7 built both x64 ZIPs from a clean copy. Both checksums
+matched. The packaged Linux tool ran. All five publisher tests passed.
+The repository check exited 0.
+
+## PK1-B04 regression checks
+
+Repeat the suite on both hosts and check the repository again after the fixes.
+
+| Story | Test | Expected |
+| --- | --- | --- |
+| PK-04 | TestManifestAsRunbook | Exit 1 and name pack.json when it is the only listed runbook |
+| PK-03 | TestAnswerBoundaries | Ordinary sentences pass. Bare answers under either bullet fail. A complete answer is listed |
+| PK-04 | TestUntitledRunbooks | Report two title faults and no duplicate ID |
+
+The earlier host results precede these changes. Run both packaged tools
+from the updated build. The publishing script review remains open.

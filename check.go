@@ -79,6 +79,10 @@ func check(root *os.Root, selected []string, out io.Writer) int {
 		r.note(1, manifest, 1, "list at least one runbook")
 	}
 	for _, path := range p.Runbooks {
+		if path == manifest {
+			r.note(1, manifest, 1, "pack.json cannot be a runbook")
+			continue
+		}
 		if books[path] {
 			r.note(1, manifest, 1, "duplicate runbook "+path)
 		}
@@ -109,7 +113,7 @@ func check(root *os.Root, selected []string, out io.Writer) int {
 var (
 	blank  = regexp.MustCompile(`\{\{FILL:[^}]*\}\}`)
 	fence  = regexp.MustCompile("^ {0,3}(`{3,}|~{3,})")
-	status = regexp.MustCompile(`(?i)^(Pending|Does not apply)\b(.*)$`)
+	status = regexp.MustCompile(`(?i)^(Pending|Does not apply)(:.*)?$`)
 )
 
 // Scan decoded strings so compact JSON and escaped braces behave like pretty JSON.
@@ -157,7 +161,10 @@ func (r *report) lines(path string, data []byte, book *runbook) {
 			book.line(i+1, line)
 		}
 		for _, cell := range strings.Split(line, "|") {
-			answer := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(cell), "- "))
+			answer := strings.TrimSpace(cell)
+			if strings.HasPrefix(answer, "- ") || strings.HasPrefix(answer, "* ") {
+				answer = strings.TrimSpace(answer[2:])
+			}
 			if !status.MatchString(answer) {
 				if _, value, ok := strings.Cut(answer, ":"); ok {
 					answer = strings.TrimSpace(value)

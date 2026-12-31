@@ -76,10 +76,12 @@ func (b *runbook) finish(ids map[string]bool) {
 	if b.id == "" || !strings.HasPrefix(name, "RUNBOOK-"+b.id+"-") || !strings.HasSuffix(name, ".md") {
 		b.note(1, b.path, 1, "file and runbook title must give the same ID: "+b.id)
 	}
-	if ids[b.id] {
-		b.note(1, b.path, 1, "duplicate runbook ID "+b.id)
+	if b.id != "" {
+		if ids[b.id] {
+			b.note(1, b.path, 1, "duplicate runbook ID "+b.id)
+		}
+		ids[b.id] = true
 	}
-	ids[b.id] = true
 	if len(b.steps) == 0 {
 		b.note(1, b.path, 1, "runbook needs a step")
 	}

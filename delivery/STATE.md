@@ -1,25 +1,31 @@
 # firstpapers 0.1.0
 
-2026-12-30. Draft work by ChatGPT. No candidate, release, audit or management review.
+2026-12-30. PK1-B04 independent review is in progress on draft PR #1.
+No release candidate, approval, deployment, audit or management review recorded.
 Pending: owner, 2026-12-30, confirm entry evidence and PK1-A01 in U R It
-PK1-B01 started for PK-01, PK-02, PK-07 and PK-08. Native checks outstanding.
-PK1-B01 code and safety tests written. Execution awaits templates, check and both hosts.
 
-PK1-B02 started for PK-03, PK-04 and PK-05. The checker and RB/1.0 subset are written.
-PK1-B02 fixtures and tests written. Event and repository results await execution.
-Blank templates written for all profiles. The register is assembled by new.
+## PK1-B01 through PK1-B03
 
-The two draft runbooks are unchanged. Each Authority cell still needs a decision.
-PK1-B03 started for PK-06. Guide, release materials and rehearsal remain open.
-Quality records drafted. Human assignments, reviews and approvals remain open.
-Guide, contribution files and build settings drafted. No build or host test recorded.
-Static download and withdrawal pages written. Stage only the chosen page in public.
+ChatGPT drafted the commands, tests, templates, project records, guide,
+packaging, static Worker and publisher. Commit 9c6e640 revised the blank
+runbook, event runbook and six bad samples for the full RB/1.0 reader.
+It also filled both Authority entries, set LF line endings, formatted Go
+and pinned the tools used for the host checks.
 
-PK1-B03 release note, operator guide and publisher written. Five offline cases
-passed with Python 3.12.16 on simulated targets. No live access. The page
-links passed the parser check. Browser preview blocked by missing Chromium.
-No pinned candidate run, operator drill or newcomer trial yet.
-PK1-B04 awaits independent review. No merge or release authorised.
+## Host results reported for 9c6e640
 
-Builder follow-up for PK-02 and PK-03 added a late file arrival test and
-checks of compact JSON answers. Go execution remains open on both hosts.
+All Go tests passed on Linux and directly on Windows with Go 1.27.5.
+GoReleaser 2.20.7 built both x64 ZIPs from a clean copy. Both checksums
+matched. The packaged Linux tool ran. All five publisher tests passed.
+The repository check exited 0.
+
+## PK1-B04 review and next checks
+
+ChatGPT addressed three command findings with regression tests for PK-03
+and PK-04. The checker rejects pack.json as a runbook, distinguishes prose
+from status answers under either bullet, and compares only present runbook IDs.
+
+Quality Control still needs to rerun the updated suite on Linux and Windows,
+check the repository and verify the updated archives on both hosts.
+The independent publishing script review is still running. Keep the draft
+open for recheck. Browser preview, newcomer trial and operator drill remain open.

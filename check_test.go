@@ -98,3 +98,44 @@ func TestCompactRegister(t *testing.T) {
 		t.Fatal(out)
 	}
 }
+
+func TestManifestAsRunbook(t *testing.T) {
+	dir := event(t)
+	path := filepath.Join(dir, "pack.json")
+	put(t, path, `{"version":"1","profiles":["core"],"documents":[],"runbooks":["pack.json"]}`)
+	if out := expect(t, 1, "check", dir); !strings.Contains(out, "pack.json cannot be a runbook") {
+		t.Fatal(out)
+	}
+}
+
+func TestAnswerBoundaries(t *testing.T) {
+	dir := event(t)
+	path := filepath.Join(dir, "README.md")
+	put(t, path, "Pending items are tracked in STATE.md\nDoes not apply to this project.")
+	expect(t, 0, "check", dir)
+
+	put(t, path, "* Pending\n- Does not apply\n* Pending: owner, 2026-12-30, awaiting review")
+	out := expect(t, 1, "check", dir)
+	for _, want := range []string{
+		"README.md:1: incomplete answer: Pending",
+		"README.md:2: incomplete answer: Does not apply",
+		"README.md:3: Pending: owner, 2026-12-30, awaiting review",
+	} {
+		if !strings.Contains(out, want) {
+			t.Fatalf("missing %q in %s", want, out)
+		}
+	}
+}
+
+func TestUntitledRunbooks(t *testing.T) {
+	dir := event(t)
+	put(t, filepath.Join(dir, "pack.json"), `{"version":"1","profiles":["core"],"documents":[],"runbooks":["RUNBOOK-A-ONE.md","RUNBOOK-B-TWO.md"]}`)
+	_, body, _ := strings.Cut(read(t, filepath.Join(dir, eventBook)), "\n")
+	for _, name := range []string{"RUNBOOK-A-ONE.md", "RUNBOOK-B-TWO.md"} {
+		put(t, filepath.Join(dir, name), body)
+	}
+	out := expect(t, 1, "check", dir)
+	if strings.Count(out, "file and runbook title must give the same ID") != 2 || strings.Contains(out, "duplicate runbook ID") {
+		t.Fatal(out)
+	}
+}
