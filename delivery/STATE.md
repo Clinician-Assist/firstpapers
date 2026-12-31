@@ -11,3 +11,4 @@ Blank templates written for all profiles. The register is assembled by new.
 
 The two draft runbooks are unchanged. Each Authority cell still needs a decision.
 PK1-B03 started for PK-06. Guide, release materials and rehearsal remain open.
+Quality records drafted. Human assignments, reviews and approvals remain open.
