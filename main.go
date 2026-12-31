@@ -19,7 +19,7 @@ const book = "delivery/runbooks/RUNBOOK-P1-PROJECT.md"
 var profiles = map[string][]string{
 	"core": {"README.md", "docs/BRIEF.md", "docs/USER-STORIES.md", "docs/SPEC.md",
 		"docs/TEST-PLAN.md", "docs/DECISIONS.md", "delivery/STATE.md"},
-	"open": {"LICENSE", "CONTRIBUTING.md", "SECURITY.md", ".github/pull_request_template.md"},
+	"open":    {"LICENSE", "CONTRIBUTING.md", "SECURITY.md", ".github/pull_request_template.md"},
 	"release": {"docs/THREATS.md", ".goreleaser.yaml"},
 	"iso9001": {"docs/ROLES.md", "docs/quality/QUALITY-PLAN.md", "docs/quality/PROCEDURES.md",
 		"docs/quality/RISKS.md", "docs/quality/SUPPLIERS.md", "docs/quality/NONCONFORMITIES.md",

@@ -35,8 +35,8 @@ func TestEvent(t *testing.T) {
 
 func TestBadBooks(t *testing.T) {
 	for name, want := range map[string]string{
-		"missing": "EV1-A02 requires missing or later step EV1-X99",
-		"future": "EV1-A01 requires missing or later step EV1-A02",
+		"missing":   "EV1-A02 requires missing or later step EV1-X99",
+		"future":    "EV1-A01 requires missing or later step EV1-A02",
 		"duplicate": "duplicate step EV1-A01", "field": "EV1-A02 missing Evidence",
 		"title": "same ID", "empty": "needs a step",
 	} {

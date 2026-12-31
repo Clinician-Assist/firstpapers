@@ -11,7 +11,7 @@
 | Prepared by | WREN (Claude) |
 | State tracking | [STATE.md](../STATE.md) |
 | Build plan | [SPEC.md](../../docs/SPEC.md) |
-| Authority | Pending |
+| Authority | Pending: owner, 2026-12-30, record the plan decision |
 
 > CLEAR
 

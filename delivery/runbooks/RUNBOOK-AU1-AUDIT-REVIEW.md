@@ -11,7 +11,7 @@
 | Prepared by | WREN (Claude) |
 | State tracking | [STATE.md](../STATE.md) |
 | Build plan | [QUALITY-PLAN.md](../../docs/quality/QUALITY-PLAN.md) |
-| Authority | Pending |
+| Authority | Pending: owner, 2026-12-30, record the plan decision |
 
 > CLEAR
 
