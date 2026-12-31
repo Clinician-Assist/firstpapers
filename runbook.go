@@ -7,8 +7,8 @@ import (
 )
 
 var (
-	title = regexp.MustCompile(`^# Runbook ([^: ]+):`)
-	step  = regexp.MustCompile(`^\*\*([^ ]+)\s+\[[^]]+\]`)
+	title  = regexp.MustCompile(`^# Runbook ([^: ]+):`)
+	step   = regexp.MustCompile(`^\*\*([^ ]+)\s+\[[^]]+\]`)
 	fields = []string{"Owner", "Requires", "Approval", "Action", "Done when", "Evidence", "On failure"}
 )
 
@@ -58,7 +58,11 @@ func (b *runbook) line(n int, line string) {
 	}
 	b.filled[name] = true
 	if name == "Requires" && value != "None" {
-		for _, id := range strings.Fields(strings.ReplaceAll(value, ",", " ")) {
+		ids := strings.Fields(strings.ReplaceAll(value, ",", " "))
+		if len(ids) == 0 {
+			b.filled[name] = false
+		}
+		for _, id := range ids {
 			if id == b.current || !b.steps[id] {
 				b.note(1, b.path, n, b.current+" requires missing or later step "+id)
 			}

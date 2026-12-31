@@ -88,3 +88,13 @@ func TestPack(t *testing.T) {
 	put(t, filepath.Join(dir, "README.md"), "Pending")
 	expect(t, 1, "check", dir)
 }
+
+func TestCompactRegister(t *testing.T) {
+	dir := event(t)
+	path := filepath.Join(dir, "pack.json")
+	put(t, path, `{"version":"1","profiles":["core"],"documents":[{"path":"README.md","owner":"Pending","approver":"\u007b\u007bFILL: name}}"}],"runbooks":["`+eventBook+`"]}`)
+	out := expect(t, 1, "check", dir)
+	if !strings.Contains(out, "{{FILL: name}}") || !strings.Contains(out, "incomplete answer: Pending") {
+		t.Fatal(out)
+	}
+}

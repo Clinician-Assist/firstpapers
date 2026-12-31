@@ -55,7 +55,7 @@ func check(root *os.Root, selected []string, out io.Writer) int {
 	const manifest = "pack.json"
 	var p pack
 	if data, ok := r.read(root, manifest); ok {
-		r.lines(manifest, data, nil)
+		r.register(data)
 		decoder := json.NewDecoder(bytes.NewReader(data))
 		decoder.DisallowUnknownFields()
 		if err := decoder.Decode(&p); err != nil || decoder.Decode(new(any)) != io.EOF ||
@@ -112,12 +112,33 @@ var (
 	status = regexp.MustCompile(`(?i)^(Pending|Does not apply)\b(.*)$`)
 )
 
+// Scan decoded strings so compact JSON and escaped braces behave like pretty JSON.
+func (r *report) register(data []byte) {
+	dec := json.NewDecoder(bytes.NewReader(data))
+	line, offset := 1, int64(0)
+	for {
+		token, err := dec.Token()
+		if err != nil {
+			return // check reports malformed JSON separately.
+		}
+		end := dec.InputOffset()
+		line += bytes.Count(data[offset:end], []byte{'\n'})
+		offset = end
+		if value, ok := token.(string); ok {
+			for _, gap := range blank.FindAllString(value, -1) {
+				r.note(1, "pack.json", line, gap)
+			}
+			r.answer("pack.json", line, value)
+		}
+	}
+}
+
 func (r *report) lines(path string, data []byte, book *runbook) {
 	open := ""
 	for i, raw := range strings.Split(string(data), "\n") {
 		line := strings.TrimSpace(raw)
 		if open != "" {
-			if strings.HasPrefix(line, open) && strings.Trim(line, open[:1]) == "" && strings.HasPrefix(strings.TrimLeft(raw, " "), open) && len(raw)-len(strings.TrimLeft(raw, " ")) < 4 {
+			if close := fence.FindStringSubmatch(raw); close != nil && strings.HasPrefix(close[1], open) && line == close[1] {
 				open = ""
 			}
 			continue
@@ -126,7 +147,7 @@ func (r *report) lines(path string, data []byte, book *runbook) {
 			open = m[1]
 			continue
 		}
-		if path != "pack.json" && (strings.HasPrefix(raw, "    ") || strings.HasPrefix(raw, "\t")) {
+		if strings.HasPrefix(raw, "    ") || strings.HasPrefix(raw, "\t") {
 			continue
 		}
 		for _, gap := range blank.FindAllString(line, -1) {
@@ -134,14 +155,6 @@ func (r *report) lines(path string, data []byte, book *runbook) {
 		}
 		if book != nil {
 			book.line(i+1, line)
-		}
-		if path == "pack.json" {
-			_, value, ok := strings.Cut(line, ":")
-			var answer string
-			if ok && json.Unmarshal([]byte(strings.TrimSuffix(strings.TrimSpace(value), ",")), &answer) == nil {
-				r.answer(path, i+1, answer)
-			}
-			continue
 		}
 		for _, cell := range strings.Split(line, "|") {
 			answer := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(cell), "- "))

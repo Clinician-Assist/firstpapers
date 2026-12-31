@@ -20,3 +20,6 @@ passed with Python 3.12.16 on simulated targets. No live access. The page
 links passed the parser check. Browser preview blocked by missing Chromium.
 No pinned candidate run, operator drill or newcomer trial yet.
 PK1-B04 awaits independent review. No merge or release authorised.
+
+Builder follow-up for PK-02 and PK-03 added a late file arrival test and
+checks of compact JSON answers. Go execution remains open on both hosts.

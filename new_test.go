@@ -122,3 +122,20 @@ func TestOutsideLinkOrJunction(t *testing.T) {
 		t.Fatal(entries, err)
 	}
 }
+
+func TestFileAppearsDuringCreation(t *testing.T) {
+	dir := t.TempDir()
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer root.Close()
+	path := filepath.Join(dir, "README.md")
+	code := writePack(root, []string{"core"}, io.Discard, func(f *os.File, data []byte) error {
+		put(t, path, "someone else's work")
+		return writeFile(f, data)
+	})
+	if code != 1 || read(t, path) != "someone else's work" {
+		t.Fatal("failed to protect a late arrival")
+	}
+}
