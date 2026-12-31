@@ -42,5 +42,6 @@ All 10 offline publisher rehearsals passed with Python 3.12.16. The tests
 simulated GitHub, Cloudflare and Windows process settings. No live deployment
 or native Windows publisher run was performed here.
 
-Independent publisher recheck remains open. Keep PR #1 in draft.
+At 52f2960 all 10 rehearsals also passed directly on Windows with Python 3.13.
+The independent publisher recheck is GREEN. Keep PR #1 in draft.
 Browser preview, newcomer trial and operator drill remain open.
