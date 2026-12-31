@@ -1,0 +1,8 @@
+name = "firstpapers"
+compatibility_date = "2025-11-01"
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "./public"
+not_found_handling = "none"
