@@ -7,3 +7,4 @@ PK1-B01 code and safety tests written. Execution awaits templates, check and bot
 
 PK1-B02 started for PK-03, PK-04 and PK-05. The checker and RB/1.0 subset are written.
 PK1-B02 fixtures and tests written. Event and repository results await execution.
+Blank templates written for all profiles. The register is assembled by new.
