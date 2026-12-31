@@ -1,0 +1,22 @@
+version: 2
+project_name: firstpapers
+builds:
+  - id: firstpapers
+    main: .
+    binary: firstpapers
+    env:
+      - CGO_ENABLED=0
+    goos: [windows, linux]
+    goarch: [amd64]
+    flags: [-trimpath]
+archives:
+  - formats: [zip]
+    name_template: "firstpapers_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - README.md
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+release:
+  disable: true

@@ -1,0 +1,6 @@
+/bin/
+/dist/
+/firstpapers
+/firstpapers.exe
+.wrangler/
+__pycache__/

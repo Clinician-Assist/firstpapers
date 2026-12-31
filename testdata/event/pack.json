@@ -1,0 +1,140 @@
+{
+  "version": "1",
+  "profiles": [
+    "core",
+    "iso9001"
+  ],
+  "documents": [
+    {
+      "path": "README.md",
+      "id": "D01",
+      "version": "1",
+      "owner": "Event lead",
+      "approver": "Hall committee",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/BRIEF.md",
+      "id": "D02",
+      "version": "1",
+      "owner": "Event lead",
+      "approver": "Hall committee",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/SPEC.md",
+      "id": "D03",
+      "version": "1",
+      "owner": "Event lead",
+      "approver": "Hall committee",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/USER-STORIES.md",
+      "id": "D04",
+      "version": "1",
+      "owner": "Event lead",
+      "approver": "Hall committee",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/TEST-PLAN.md",
+      "id": "D05",
+      "version": "1",
+      "owner": "Event lead",
+      "approver": "Hall committee",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "id": "D06",
+      "version": "1",
+      "owner": "Event lead",
+      "approver": "Hall committee",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "delivery/STATE.md",
+      "id": "D07",
+      "version": "1",
+      "owner": "Event lead",
+      "approver": "Hall committee",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/ROLES.md",
+      "id": "D08",
+      "version": "1",
+      "owner": "Event lead",
+      "approver": "Hall committee",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/quality/QUALITY-PLAN.md",
+      "id": "D09",
+      "version": "1",
+      "owner": "Event lead",
+      "approver": "Hall committee",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/quality/PROCEDURES.md",
+      "id": "D10",
+      "version": "1",
+      "owner": "Event lead",
+      "approver": "Hall committee",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/quality/RISKS.md",
+      "id": "D11",
+      "version": "1",
+      "owner": "Event lead",
+      "approver": "Hall committee",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/quality/SUPPLIERS.md",
+      "id": "D12",
+      "version": "1",
+      "owner": "Event lead",
+      "approver": "Hall committee",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/quality/NONCONFORMITIES.md",
+      "id": "D13",
+      "version": "1",
+      "owner": "Event lead",
+      "approver": "Hall committee",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/quality/AUDIT.md",
+      "id": "D14",
+      "version": "1",
+      "owner": "Event lead",
+      "approver": "Hall committee",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "docs/quality/MANAGEMENT-REVIEW.md",
+      "id": "D15",
+      "version": "1",
+      "owner": "Event lead",
+      "approver": "Hall committee",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "delivery/runbooks/RUNBOOK-EV1-SWAP.md",
+      "id": "D16",
+      "version": "1",
+      "owner": "Event lead",
+      "approver": "Hall committee",
+      "date": "2026-12-30"
+    }
+  ],
+  "runbooks": [
+    "delivery/runbooks/RUNBOOK-EV1-SWAP.md"
+  ]
+}

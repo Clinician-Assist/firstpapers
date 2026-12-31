@@ -1,0 +1,6 @@
+version: 2
+project_name: "{{FILL: project name}}"
+builds:
+  - main: "{{FILL: main package path}}"
+    goos: ["{{FILL: operating system}}"]
+    goarch: ["{{FILL: architecture}}"]
