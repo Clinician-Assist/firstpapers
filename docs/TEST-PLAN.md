@@ -48,5 +48,26 @@ Repeat the suite on both hosts and check the repository again after the fixes.
 | PK-03 | TestAnswerBoundaries | Ordinary sentences pass. Bare answers under either bullet fail. A complete answer is listed |
 | PK-04 | TestUntitledRunbooks | Report two title faults and no duplicate ID |
 
-The earlier host results precede these changes. Run both packaged tools
-from the updated build. The publishing script review remains open.
+## Host results reported for 75e29f2
+
+All Go tests passed on Linux and directly on Windows. The repository check
+exited 0. Both rebuilt ZIPs matched their checksums. On both hosts the
+packaged tool ran new and then check. Each blank pack returned 1 on check
+and named the open answers as expected. Independent command review is GREEN.
+
+## PK-06 publisher recheck
+
+Run `python3 scripts/publish.py --test` from the repository root.
+
+- Interrupt the second upload. Retry must remove only its starter by ID,
+  keep completed files, finish and make no writes on the next run.
+- If the asset completed during preflight, stop before deletion. Reject
+  unapproved names and unknown states before making changes.
+- Rehearse Windows without HOME. Pass only available approved variables
+  to deployment and keep Wrangler metrics off.
+- Resolve wrangler.cmd once for version checking and deployment. A missing
+  executable must give a clear error before publication.
+
+All 10 offline publisher rehearsals passed with Python 3.12.16. The tests
+simulated GitHub, Cloudflare and Windows process settings. No live deployment
+or native Windows publisher run was performed here.

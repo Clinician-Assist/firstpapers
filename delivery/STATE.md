@@ -25,7 +25,22 @@ ChatGPT addressed three command findings with regression tests for PK-03
 and PK-04. The checker rejects pack.json as a runbook, distinguishes prose
 from status answers under either bullet, and compares only present runbook IDs.
 
-Quality Control still needs to rerun the updated suite on Linux and Windows,
-check the repository and verify the updated archives on both hosts.
-The independent publishing script review is still running. Keep the draft
-open for recheck. Browser preview, newcomer trial and operator drill remain open.
+## Host results reported for 75e29f2
+
+All Go tests passed on Linux and directly on Windows. The repository check
+exited 0. Both rebuilt ZIPs matched their checksums. On both hosts the
+packaged tool ran new and then check. Each blank pack returned 1 on check
+and named the open answers as expected. Independent command review is GREEN.
+
+## PK1-B04 publisher follow-up
+
+ChatGPT addressed the three PK-06 findings. Retries recheck interrupted
+uploads by ID before cleanup. Deployment accepts Windows environments
+without HOME and uses the same resolved Wrangler path as the version check.
+
+All 10 offline publisher rehearsals passed with Python 3.12.16. The tests
+simulated GitHub, Cloudflare and Windows process settings. No live deployment
+or native Windows publisher run was performed here.
+
+Independent publisher recheck remains open. Keep PR #1 in draft.
+Browser preview, newcomer trial and operator drill remain open.

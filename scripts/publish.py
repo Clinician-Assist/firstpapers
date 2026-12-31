@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -105,7 +106,7 @@ class SafeRedirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, url)
 
 
-def request(url, token=None, data=None, optional=False):
+def request(url, token=None, data=None, optional=False, method=None):
     headers = {"User-Agent": "firstpapers-release"}
     if token:
         headers["Authorization"] = "Bearer " + token
@@ -114,7 +115,7 @@ def request(url, token=None, data=None, optional=False):
         data = json.dumps(data).encode()
     elif data is not None:
         headers["Content-Type"] = "application/octet-stream"
-    req = urllib.request.Request(url, data=data, headers=headers)
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
     try:
         with urllib.request.build_opener(SafeRedirect()).open(req, timeout=60) as response:
             return response.read()
@@ -125,16 +126,17 @@ def request(url, token=None, data=None, optional=False):
 
 
 class Live:
-    def __init__(self, commit, config, notes):
+    def __init__(self, commit, config, notes, wrangler):
+        self.wrangler = wrangler
         self.commit, self.config, self.notes = commit, config, notes
         self.token = os.environ["GH_TOKEN"]
         account = os.environ["CLOUDFLARE_ACCOUNT_ID"]
         require(re.fullmatch("[0-9a-f]{32}", account), "Invalid account setting")
         self.cf = f"https://api.cloudflare.com/client/v4/accounts/{account}/workers/"
 
-    def github(self, path, data=None, optional=False):
-        raw = request(API + path, self.token, data, optional)
-        return None if raw is None else json.loads(raw)
+    def github(self, path, data=None, optional=False, method=None):
+        raw = request(API + path, self.token, data, optional, method=method)
+        return None if not raw else json.loads(raw)
 
     def github_plan(self, files):
         ref = self.github("/git/ref/tags/" + TAG, optional=True)
@@ -150,15 +152,24 @@ class Live:
             existing = self.github("/releases?per_page=100")
             require(len(existing) < 100 and not any(r["tag_name"] == TAG for r in existing),
                     "Inspect existing releases before continuing")
+        self.starters = {}
         self.release = release
         if not release:
             return list(files)
         require(ref and release["name"] == TAG and release["body"] == self.notes
                 and not release["draft"] and not release["prerelease"], "Release differs or withdrawn")
         assets = self.github(f"/releases/{release['id']}/assets?per_page=100")
-        require(all(a["name"] in files and a["state"] == "uploaded" for a in assets),
-                "Unexpected release asset")
-        names = {a["name"] for a in assets}
+        names = set()
+        for asset in assets:
+            name, state = asset["name"], asset["state"]
+            require(name in files and state in ("uploaded", "starter")
+                    and name not in names and name not in self.starters,
+                    "Unexpected release asset")
+            if state == "starter":
+                require(type(asset["id"]) is int and asset["id"] > 0, "Invalid starter ID")
+                self.starters[name] = asset["id"]
+            else:
+                names.add(name)
         for name in names:
             compare(request(GH + name), files[name], "GitHub/" + name)
         return [name for name in files if name not in names]
@@ -171,6 +182,14 @@ class Live:
             self.release = self.github("/releases", {"tag_name": TAG, "name": TAG,
                                                      "body": self.notes, "target_commitish": self.commit})
             print("Added release", TAG, flush=True)
+        for name, asset_id in self.starters.items():
+            path = f"/releases/assets/{asset_id}"
+            # The upload may have completed while we inspected the Worker.
+            current = self.github(path)
+            require(current["id"] == asset_id and current["name"] == name
+                    and current["state"] == "starter", "Asset changed. Retry publication.")
+            self.github(path, method="DELETE")
+            print("Removed interrupted upload", name, flush=True)
         for name in missing:
             request(f"{UPLOAD}/releases/{self.release['id']}/assets?name={name}",
                     self.token, files[name])
@@ -203,10 +222,11 @@ class Live:
             assets.mkdir()
             for name, data in web.items():
                 (assets / name).write_bytes(data)
-            env = {k: os.environ[k] for k in ("PATH", "HOME", "CLOUDFLARE_ACCOUNT_ID",
-                                              "CLOUDFLARE_API_TOKEN")}
+            keys = ("PATH", "HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "SystemRoot",
+                    "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN")
+            env = {k: os.environ[k] for k in keys if k in os.environ}
             env["WRANGLER_SEND_METRICS"] = "false"
-            subprocess.run(["wrangler", "deploy", "--config", CONFIG], cwd=root, env=env,
+            subprocess.run([self.wrangler, "deploy", "--config", CONFIG], cwd=root, env=env,
                            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             print("Deployed reviewed Worker assets", flush=True)
 
@@ -220,6 +240,16 @@ class Live:
             else:
                 raise ValueError("Missing public file at " + place + "/" + name)
             print(url, sha(data), flush=True)
+
+
+def resolve_wrangler(expected):
+    executable = shutil.which("wrangler")
+    require(executable, "Wrangler not found on PATH. Install the pinned version.")
+    executable = os.path.abspath(executable)
+    version = subprocess.check_output([executable, "--version"], stderr=subprocess.DEVNULL)
+    require(expected in re.findall(r"\b\d+\.\d+\.\d+\b", version.decode()),
+            "Wrangler version differs")
+    return executable
 
 
 def live(args):
@@ -237,13 +267,11 @@ def live(args):
     versions = dict(line.split("=") for line in reviewed("tools.lock").decode().splitlines())
     require(sys.version.split()[0] == versions["python"], "Python version differs")
     require(git("--version").decode().split()[-1] == versions["git"], "Git version differs")
-    version = subprocess.check_output(["wrangler", "--version"], stderr=subprocess.DEVNULL)
-    require(versions["wrangler"] in re.findall(r"\b\d+\.\d+\.\d+\b", version.decode()),
-            "Wrangler version differs")
+    wrangler = resolve_wrangler(versions["wrangler"])
     page = reviewed("site/" + PAGE)
     files = validate(json.loads(args.approval.read_bytes()), commit, tag, args.files,
                      page, git("show", commit + ":site/" + PAGE))
-    target = Live(commit, reviewed(CONFIG), reviewed(NOTES).decode().strip())
+    target = Live(commit, reviewed(CONFIG), reviewed(NOTES).decode().strip(), wrangler)
     print(TAG, commit, sha(files[LIST]), flush=True)
     publish(target, files, page)
 

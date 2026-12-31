@@ -50,6 +50,7 @@ python3 scripts/publish.py --live --verified --approval "$APPROVAL" --files "$ST
 The script compares public files before writing. It creates a missing tag and
 release, adds absent assets and checks all public bytes. A Worker deployment
 stages a complete static directory from the same bytes when anything is missing.
+On retry, only an approved file still in GitHub's starter state is removed by ID and uploaded again.
 Keep the printed addresses and hashes. After a connection failure retry with
 the same inputs. On a conflict stop. For an incorrect public file follow
 Recovery immediately. Quality Control performs D03 separately.
